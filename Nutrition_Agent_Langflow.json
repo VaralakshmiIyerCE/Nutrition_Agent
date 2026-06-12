@@ -1,0 +1,97 @@
+{
+  "name": "Nutrition Agent Multi-Agent System",
+  "description": "Langflow-style workflow using IBM watsonx.ai and Granite",
+  "nodes": [
+    {
+      "id": "chat_input",
+      "type": "ChatInput",
+      "label": "Chat Input"
+    },
+    {
+      "id": "profile_agent",
+      "type": "Prompt",
+      "label": "User Profile & Context Agent"
+    },
+    {
+      "id": "knowledge_agent",
+      "type": "Agent",
+      "label": "Nutrition Knowledge Agent"
+    },
+    {
+      "id": "watsonx",
+      "type": "Model",
+      "label": "IBM watsonx.ai (Granite)"
+    },
+    {
+      "id": "diet_agent",
+      "type": "Agent",
+      "label": "Diet Recommendation Agent"
+    },
+    {
+      "id": "health_agent",
+      "type": "Agent",
+      "label": "Health Advisory Agent"
+    },
+    {
+      "id": "feedback_agent",
+      "type": "Agent",
+      "label": "Food Log & Feedback Agent"
+    },
+    {
+      "id": "dashboard_agent",
+      "type": "Agent",
+      "label": "Visualization Dashboard Agent"
+    },
+    {
+      "id": "chat_output",
+      "type": "ChatOutput",
+      "label": "Chat Output"
+    }
+  ],
+  "edges": [
+    [
+      "chat_input",
+      "profile_agent"
+    ],
+    [
+      "profile_agent",
+      "knowledge_agent"
+    ],
+    [
+      "knowledge_agent",
+      "watsonx"
+    ],
+    [
+      "watsonx",
+      "diet_agent"
+    ],
+    [
+      "watsonx",
+      "health_agent"
+    ],
+    [
+      "watsonx",
+      "feedback_agent"
+    ],
+    [
+      "watsonx",
+      "dashboard_agent"
+    ],
+    [
+      "diet_agent",
+      "chat_output"
+    ],
+    [
+      "health_agent",
+      "chat_output"
+    ],
+    [
+      "feedback_agent",
+      "chat_output"
+    ],
+    [
+      "dashboard_agent",
+      "chat_output"
+    ]
+  ]
+}
